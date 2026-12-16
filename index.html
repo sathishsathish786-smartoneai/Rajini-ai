@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#064E3B" />
+  <meta name="description" content="Rajini AI — a Tamil and English daily-life assistant concept preview." />
+  <title>Rajini AI — Everything Starts with Rajini..</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald: #065F46;
+      --peacock: #0F766E;
+      --saffron: #F59E0B;
+      --saffron-deep: #D97706;
+      --ivory: #FFFDF7;
+      --ivory-soft: #F7F4EA;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+      background-color: #EFECE3;
+      color: #132A23;
+    }
+    .app-shell {
+      background-color: var(--ivory);
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #064E3B 0%, #0F766E 65%, #115E59 100%);
+    }
+    .saffron-gradient {
+      background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
+    }
+    .pulse-ring {
+      animation: pulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center sm:p-4">
+  <div class="app-shell w-full max-w-md min-h-screen sm:min-h-[820px] sm:max-h-[880px] sm:rounded-3xl sm:shadow-2xl sm:border sm:border-emerald-900/10 flex flex-col overflow-hidden relative">
+    <!-- Top App Bar -->
+    <header class="hero-gradient text-white px-4 pt-4 pb-3 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl saffron-gradient flex items-center justify-center shadow-md font-extrabold text-white text-base">
+          R
+        </div>
+        <div>
+          <h1 class="text-base font-bold leading-tight tracking-tight">RAJINI AI</h1>
+          <p id="taglineText" class="text-[11px] text-emerald-100/90 leading-tight">Everything Starts with Rajini..</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="langToggleBtn" type="button" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-xs font-semibold transition flex items-center gap-1" title="Switch Language">
+          <span id="langBadge">தமிழ் / EN</span>
+        </button>
+        <button id="voiceReplyToggleBtn" type="button" class="p-1.5 rounded-full bg-white/15 hover:bg-white/25 transition" title="Toggle Spoken Replies">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main id="mainContent" class="flex-1 overflow-y-auto no-scrollbar pb-20">
+      <!-- TAB 1: HOME DASHBOARD -->
+      <section id="tab-home" class="p-4 space-y-5">
+        <!-- Welcome Banner -->
+        <div class="hero-gradient rounded-2xl p-4 text-white shadow-md relative overflow-hidden">
+          <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-amber-400/15 blur-xl"></div>
+          <p id="homeGreeting" class="text-lg font-bold">வணக்கம்! Hello!</p>
+          <p id="homeSubGreeting" class="text-xs text-emerald-100 mt-1">Ask in Tamil or English to order food, book cabs, travel, movies, shopping, or UPI.</p>
+
+          <!-- Quick Ask Bar -->
+          <div class="mt-3.5 flex items-center gap-2 bg-white rounded-xl p-1.5 shadow-sm">
+            <input id="homeQuickInput" type="text" placeholder="Ask Rajini AI anything..." class="flex-1 text-sm text-emerald-950 placeholder-emerald-800/50 px-2.5 py-1.5 bg-transparent focus:outline-none" />
+            <button id="homeVoiceBtn" type="button" class="w-9 h-9 rounded-lg saffron-gradient text-white flex items-center justify-center shrink-0 pulse-ring" title="Voice Input">
+              <i data-lucide="mic" class="w-4 h-4"></i>
+            </button>
+            <button id="homeSendBtn" type="button" class="px-3 h-9 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold transition shrink-0">
+              Ask
+            </button>
+          </div>
+        </div>
+
+        <!-- Six Service Shortcuts -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 id="shortcutsHeading" class="text-sm font-bold text-emerald-950">Quick Services</h2>
+            <span class="text-[11px] font-medium text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full border border-teal-200">Starter Mode</span>
+          </div>
+          <div id="shortcutsGrid" class="grid grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- Suggested Prompts -->
+        <div>
+          <h2 id="promptsHeading" class="text-sm font-bold text-emerald-950 mb-2">Try Asking</h2>
+          <div id="suggestedPrompts" class="flex flex-col gap-2"></div>
+        </div>
+
+        <!-- Recent Activity Preview -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h2 id="recentHeading" class="text-sm font-bold text-emerald-950">Recent Activity</h2>
+            <button id="viewAllActivityBtn" type="button" class="text-xs font-semibold text-teal-700 hover:underline">View all</button>
+          </div>
+          <div id="homeRecentList" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: AI CHAT -->
+      <section id="tab-chat" class="hidden flex flex-col h-full">
+        <div id="chatMessages" class="flex-1 p-4 space-y-3 overflow-y-auto"></div>
+        <div class="p-3 bg-white border-t border-emerald-900/10 shrink-0">
+          <div id="listeningBanner" class="hidden mb-2 px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center justify-between">
+            <span>Listening... Speak in Tamil or English</span>
+            <button id="stopListeningBtn" type="button" class="font-bold text-amber-700">Stop</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="chatMicBtn" type="button" class="w-10 h-10 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 flex items-center justify-center shrink-0 transition" title="Speak">
+              <i data-lucide="mic" class="w-4 h-4"></i>
+            </button>
+            <input id="chatInput" type="text" placeholder="Type in தமிழ் or English..." class="flex-1 px-3 py-2.5 text-sm rounded-xl border border-emerald-900/15 bg-stone-50 focus:outline-none focus:border-teal-600" />
+            <button id="chatSendBtn" type="button" class="w-10 h-10 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white flex items-center justify-center shrink-0 transition" title="Send">
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: EXPLORE -->
+      <section id="tab-explore" class="hidden p-4 space-y-4">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-950 flex gap-2.5 items-start">
+          <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+          <p id="exploreNotice">Early UI starter: live availability and bookings require authorized partner API integrations. Tap any category to test a simulated request in AI Chat.</p>
+        </div>
+        <div id="exploreCategories" class="grid grid-cols-1 gap-2.5"></div>
+      </section>
+
+      <!-- TAB 4: ACTIVITY -->
+      <section id="tab-activity" class="hidden p-4 space-y-4">
+        <div class="flex gap-2">
+          <button type="button" data-filter="all" class="activity-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-800 text-white">All</button>
+          <button type="button" data-filter="Confirmed" class="activity-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900">Confirmed</button>
+          <button type="button" data-filter="Cancelled" class="activity-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900">Cancelled</button>
+        </div>
+        <div id="activityList" class="space-y-2.5"></div>
+      </section>
+
+      <!-- TAB 5: PROFILE & SETTINGS -->
+      <section id="tab-profile" class="hidden p-4 space-y-4">
+        <div class="bg-white rounded-2xl p-4 border border-emerald-900/10 shadow-sm flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full hero-gradient text-white flex items-center justify-center font-bold text-lg">R</div>
+          <div class="flex-1">
+            <h3 class="text-sm font-bold text-emerald-950">Rajini AI Starter User</h3>
+            <p class="text-xs text-emerald-800/70">Chennai, Tamil Nadu • Demo Profile</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-emerald-900/10 shadow-sm space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-teal-800">Preferences</h4>
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-medium">Interface Language</span>
+            <select id="profileLangSelect" class="text-xs border border-emerald-900/20 rounded-lg px-2.5 py-1.5 bg-stone-50">
+              <option value="en">English + தமிழ்</option>
+              <option value="ta">தமிழ் முதன்மை (Tamil First)</option>
+            </select>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-medium">Default UPI App (Demo)</span>
+            <select id="profileUpiSelect" class="text-xs border border-emerald-900/20 rounded-lg px-2.5 py-1.5 bg-stone-50">
+              <option value="GPay">GPay</option>
+              <option value="PhonePe">PhonePe</option>
+              <option value="Authorized UPI">Authorized UPI Partner</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Saved Home Address</label>
+            <input id="profileAddressInput" type="text" class="w-full text-xs border border-emerald-900/20 rounded-lg px-3 py-2 bg-stone-50" placeholder="e.g., T. Nagar, Chennai" />
+          </div>
+          <button id="saveProfileBtn" type="button" class="w-full py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold transition">Save Preferences</button>
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-1.5 text-xs text-emerald-900">
+          <h4 class="font-bold flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-700"></i>
+            Security &amp; Production Readiness
+          </h4>
+          <p>This starter requires explicit user confirmation before any booking or UPI transaction. Never embed API secrets inside client apps—route live AI and partner APIs through a secure backend.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Five-Item Bottom Navigation Shell -->
+    <nav class="bg-white border-t border-emerald-900/10 px-2 py-1.5 grid grid-cols-5 shrink-0 absolute bottom-0 left-0 right-0 z-10">
+      <button type="button" data-tab="home" class="nav-btn flex flex-col items-center py-1 text-emerald-800 font-semibold">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span class="text-[10px] mt-0.5">Home</span>
+      </button>
+      <button type="button" data-tab="chat" class="nav-btn flex flex-col items-center py-1 text-stone-400">
+        <i data-lucide="message-square" class="w-5 h-5"></i>
+        <span class="text-[10px] mt-0.5">AI Chat</span>
+      </button>
+      <button type="button" data-tab="explore" class="nav-btn flex flex-col items-center py-1 text-stone-400">
+        <i data-lucide="compass" class="w-5 h-5"></i>
+        <span class="text-[10px] mt-0.5">Explore</span>
+      </button>
+      <button type="button" data-tab="activity" class="nav-btn flex flex-col items-center py-1 text-stone-400">
+        <i data-lucide="receipt" class="w-5 h-5"></i>
+        <span class="text-[10px] mt-0.5">Activity</span>
+      </button>
+      <button type="button" data-tab="profile" class="nav-btn flex flex-col items-center py-1 text-stone-400">
+        <i data-lucide="user" class="w-5 h-5"></i>
+        <span class="text-[10px] mt-0.5">Profile</span>
+      </button>
+    </nav>
+
+    <!-- Explicit Confirmation Modal for Bookings & UPI -->
+    <div id="confirmModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center z-50 p-3">
+      <div class="bg-white w-full max-w-sm rounded-2xl p-5 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
+              <i data-lucide="shield-alert" class="w-4 h-4"></i>
+            </div>
+            <h3 class="text-sm font-bold text-emerald-950">Confirm Transaction</h3>
+          </div>
+          <button id="closeModalBtn" type="button" class="text-stone-400 hover:text-stone-700">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="modalDetails" class="bg-stone-50 rounded-xl p-3 text-xs space-y-1.5 border border-emerald-900/10"></div>
+        <div>
+          <label class="block text-xs font-semibold text-emerald-950 mb-1">Demo UPI PIN (use 1234)</label>
+          <input id="modalPinInput" type="password" maxlength="4" value="1234" class="w-full px-3 py-2 text-sm tracking-widest rounded-xl border border-emerald-900/20 focus:outline-none focus:border-teal-600" />
+        </div>
+        <p id="modalError" class="hidden text-xs text-red-600 font-medium"></p>
+        <div class="flex gap-2">
+          <button id="modalCancelBtn" type="button" class="flex-1 py-2.5 rounded-xl border border-stone-300 text-xs font-semibold text-stone-700 hover:bg-stone-50">Cancel</button>
+          <button id="modalConfirmBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold">Confirm &amp; Pay (Demo)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 bg-emerald-950 text-white text-xs font-medium px-4 py-2 rounded-full shadow-lg z-50"></div>
+  </div>
+
+  <script>
+    const SERVICES = [
+      { id: 'food', labelEn: 'Food', labelTa: 'உணவு', icon: 'utensils', color: 'bg-amber-100 text-amber-800', prompt: 'Order masala dosa and filter coffee near me' },
+      { id: 'cabs', labelEn: 'Cabs', labelTa: 'கார் / ஆட்டோ', icon: 'car', color: 'bg-teal-100 text-teal-800', prompt: 'Book a cab from T. Nagar to Chennai Airport' },
+      { id: 'movies', labelEn: 'Movies', labelTa: 'சினிமா', icon: 'film', color: 'bg-emerald-100 text-emerald-800', prompt: 'Book 2 movie tickets tonight' },
+      { id: 'travel', labelEn: 'Travel', labelTa: 'பயணம்', icon: 'bus', color: 'bg-orange-100 text-orange-800', prompt: 'நாளைக்கு மதுரைக்கு bus ticket தேடு' },
+      { id: 'shopping', labelEn: 'Shopping', labelTa: 'ஷாப்பிங்', icon: 'shopping-bag', color: 'bg-teal-100 text-teal-900', prompt: 'Order daily groceries and essentials' },
+      { id: 'payments', labelEn: 'Payments', labelTa: 'பணம் / UPI', icon: 'indian-rupee', color: 'bg-amber-100 text-amber-900', prompt: 'Pay ₹499 electricity bill via UPI' }
+    ];
+
+    const EXPLORE_ITEMS = [
+      { id: 'food', title: 'Restaurants & Food', desc: 'Tiffin, biryani, and local restaurants (connect authorized partner APIs).' },
+      { id: 'cabs', title: 'Local Transport', desc: 'Cabs, autos, and airport rides across your city.' },
+      { id: 'movies', title: 'Entertainment & Movies', desc: 'Showtimes, seat selection, and event passes.' },
+      { id: 'travel', title: 'Bus, Train & Flights', desc: 'Intercity buses, trains, and domestic flights.' },
+      { id: 'shopping', title: 'Shopping & Groceries', desc: 'Daily essentials, produce, and household items.' },
+      { id: 'payments', title: 'Bills & UPI Payments', desc: 'Utility bills and UPI checkout with explicit confirmation.' }
+    ];
+
+    const state = {
+      activeTab: 'home',
+      lang: 'en',
+      voiceReplies: true,
+      defaultUpi: 'GPay',
+      address: 'T. Nagar, Chennai',
+      activityFilter: 'all',
+      pendingBooking: null,
+      messages: [
+        {
+          id: 'm1',
+          sender: 'ai',
+          text: 'வணக்கம்! Hello! I am Rajini AI. Ask me in Tamil or English to order food, book a cab, search Madurai bus tickets, or pay a bill.',
+          card: null
+        }
+      ],
+      activities: [
+        { id: 'A-101', title: 'Sample: Filter Coffee & Dosa', category: 'Food', amount: 185, status: 'Confirmed', time: 'Demo Record' }
+      ]
+    };
+
+    try {
+      const saved = localStorage.getItem('rajini_ai_prefs');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        state.lang = parsed.lang || 'en';
+        state.defaultUpi = parsed.defaultUpi || 'GPay';
+        state.address = parsed.address || 'T. Nagar, Chennai';
+      }
+    } catch (e) {}
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function speakText(text) {
+      if (!state.voiceReplies || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = /[\u0B80-\u0BFF]/.test(text) ? 'ta-IN' : 'en-IN';
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['home', 'chat', 'explore', 'activity', 'profile'].forEach(t => {
+        const el = document.getElementById(`tab-${t}`);
+        if (el) el.classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isCurrent = btn.dataset.tab === tab;
+        btn.classList.toggle('text-emerald-800', isCurrent);
+        btn.classList.toggle('font-semibold', isCurrent);
+        btn.classList.toggle('text-stone-400', !isCurrent);
+      });
+    }
+
+    function renderLocaleText() {
+      const isTa = state.lang === 'ta';
+      document.getElementById('langBadge').textContent = isTa ? 'தமிழ்' : 'தமிழ் / EN';
+      document.getElementById('homeGreeting').textContent = isTa ? 'வணக்கம்! Rajini AI உங்களை வரவேற்கிறது' : 'வணக்கம்! Hello!';
+      document.getElementById('homeSubGreeting').textContent = isTa
+        ? 'உணவு, கார், சினிமா, பயணம், ஷாப்பிங் மற்றும் UPI கட்டணங்களை தமிழ் அல்லது ஆங்கிலத்தில் கேளுங்கள்.'
+        : 'Ask in Tamil or English to order food, book cabs, travel, movies, shopping, or UPI.';
+      document.getElementById('shortcutsHeading').textContent = isTa ? 'விரைவு சேவைகள்' : 'Quick Services';
+      document.getElementById('promptsHeading').textContent = isTa ? 'கேட்டுப் பாருங்கள்' : 'Try Asking';
+      document.getElementById('recentHeading').textContent = isTa ? 'சமீபத்திய செயல்பாடுகள்' : 'Recent Activity';
+      document.getElementById('profileLangSelect').value = state.lang;
+      document.getElementById('profileUpiSelect').value = state.defaultUpi;
+      document.getElementById('profileAddressInput').value = state.address;
+    }
+
+    function renderShortcuts() {
+      const grid = document.getElementById('shortcutsGrid');
+      grid.innerHTML = SERVICES.map(s => `
+        <button type="button" data-prompt="${s.prompt}" class="shortcut-btn bg-white hover:bg-emerald-50 border border-emerald-900/10 rounded-2xl p-3 flex flex-col items-center gap-1.5 shadow-xs transition">
+          <div class="w-10 h-10 rounded-xl ${s.color} flex items-center justify-center">
+            <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+          </div>
+          <span class="text-xs font-semibold text-emerald-950">${state.lang === 'ta' ? s.labelTa : s.labelEn}</span>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.shortcut-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchTab('chat');
+          handleUserMessage(btn.dataset.prompt);
+        });
+      });
+
+      const promptsEl = document.getElementById('suggestedPrompts');
+      const samples = [
+        'நாளைக்கு மதுரைக்கு bus ticket தேடு',
+        'Order ghee roast & filter coffee to ' + state.address,
+        'Book a cab to Chennai Central Railway Station'
+      ];
+      promptsEl.innerHTML = samples.map(p => `
+        <button type="button" data-prompt="${p}" class="sample-prompt text-left px-3.5 py-2.5 rounded-xl bg-white hover:bg-teal-50 border border-emerald-900/10 text-xs font-medium text-emerald-900 flex items-center justify-between transition">
+          <span>${p}</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-teal-700 shrink-0"></i>
+        </button>
+      `).join('');
+      promptsEl.querySelectorAll('.sample-prompt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchTab('chat');
+          handleUserMessage(btn.dataset.prompt);
+        });
+      });
+      lucide.createIcons();
+    }
+
+    function buildLocalReply(text) {
+      const lower = text.toLowerCase();
+      if (lower.includes('madurai') || text.includes('மதுரை') || lower.includes('bus') || lower.includes('train') || lower.includes('flight')) {
+        return {
+          reply: 'மதுரைக்கு நாளை காலை & இரவு AC Sleeper பேருந்துகள் உள்ளன (Demo results). தொடர விரும்பும் சேவையைத் தேர்ந்தெடுத்து உறுதிப்படுத்தவும்.',
+          card: {
+            id: 'BUS-' + Math.floor(100 + Math.random() * 900),
+            category: 'Travel',
+            title: 'Chennai → Madurai AC Sleeper',
+            subtitle: 'Tomorrow • 09:30 PM • Demo Provider',
+            amount: 850
+          }
+        };
+      }
+      if (lower.includes('food') || lower.includes('dosa') || lower.includes('coffee') || lower.includes('biryani') || text.includes('உணவு')) {
+        return {
+          reply: `Got it! Here is a local food option for delivery to ${state.address}. Please review and confirm before payment.`,
+          card: {
+            id: 'FD-' + Math.floor(100 + Math.random() * 900),
+            category: 'Food',
+            title: 'Ghee Roast & Filter Coffee Combo',
+            subtitle: `Deliver to ${state.address} • Demo Kitchen`,
+            amount: 240
+          }
+        };
+      }
+      if (lower.includes('cab') || lower.includes('ola') || lower.includes('uber') || lower.includes('airport') || lower.includes('station')) {
+        return {
+          reply: `I found a nearby Mini Cab from ${state.address}. Confirm to proceed with the demo booking.`,
+          card: {
+            id: 'CAB-' + Math.floor(100 + Math.random() * 900),
+            category: 'Cabs',
+            title: 'Mini AC Cab Ride',
+            subtitle: `Pickup: ${state.address} • 4 mins away`,
+            amount: 320
+          }
+        };
+      }
+      if (lower.includes('movie') || lower.includes('ticket') || text.includes('சினிமா')) {
+        return {
+          reply: 'Here are 2 Prime Seats for tonight’s 7:15 PM show (Demo listing). Confirm to lock your seats.',
+          card: {
+            id: 'MOV-' + Math.floor(100 + Math.random() * 900),
+            category: 'Movies',
+            title: '2x Prime Movie Tickets (7:15 PM)',
+            subtitle: 'Chennai Multiplex • Demo Listing',
+            amount: 460
+          }
+        };
+      }
+      if (lower.includes('shop') || lower.includes('grocer') || lower.includes('essential')) {
+        return {
+          reply: `Prepared a Daily Essentials basket for ${state.address}. Tap confirm when ready.`,
+          card: {
+            id: 'SHP-' + Math.floor(100 + Math.random() * 900),
+            category: 'Shopping',
+            title: 'Daily Groceries & Essentials Pack',
+            subtitle: `Delivery to ${state.address} • Demo Store`,
+            amount: 540
+          }
+        };
+      }
+      if (lower.includes('pay') || lower.includes('upi') || lower.includes('bill') || text.includes('பணம்')) {
+        return {
+          reply: `Ready to initiate a demo ${state.defaultUpi} payment. Explicit confirmation is required before completing.`,
+          card: {
+            id: 'UPI-' + Math.floor(100 + Math.random() * 900),
+            category: 'Payments',
+            title: 'Utility Bill Payment',
+            subtitle: `Via ${state.defaultUpi} (Demo)`,
+            amount: 499
+          }
+        };
+      }
+      return {
+        reply: 'வணக்கம்! Try asking me to order food, book a cab, search Madurai bus tickets, book movie seats, or pay a UPI bill.',
+        card: null
+      };
+    }
+
+    function handleUserMessage(rawText) {
+      const text = rawText.trim();
+      if (!text) return;
+      state.messages.push({ id: 'u-' + Date.now(), sender: 'user', text, card: null });
+      const { reply, card } = buildLocalReply(text);
+      state.messages.push({ id: 'a-' + Date.now(), sender: 'ai', text: reply, card });
+      renderChat();
+      speakText(reply);
+    }
+
+    function renderChat() {
+      const container = document.getElementById('chatMessages');
+      container.innerHTML = state.messages.map(m => {
+        const isUser = m.sender === 'user';
+        return `
+          <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+            <div class="max-w-[85%] space-y-2">
+              <div class="px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed ${isUser ? 'bg-emerald-800 text-white rounded-br-xs' : 'bg-white border border-emerald-900/10 text-emerald-950 rounded-bl-xs shadow-xs'}">
+                ${m.text}
+              </div>
+              ${m.card ? `
+                <div class="bg-white border border-teal-700/20 rounded-2xl p-3.5 shadow-sm space-y-2.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-teal-700">${m.card.category}</span>
+                      <h4 class="text-sm font-bold text-emerald-950">${m.card.title}</h4>
+                      <p class="text-[11px] text-stone-500">${m.card.subtitle}</p>
+                    </div>
+                    <span class="text-sm font-extrabold text-emerald-900">₹${m.card.amount}</span>
+                  </div>
+                  <button type="button" data-card-id="${m.card.id}" class="confirm-card-btn w-full py-2 rounded-xl saffron-gradient text-white text-xs font-bold shadow-xs hover:opacity-95 transition">
+                    Review &amp; Confirm Booking
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.confirm-card-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const msg = state.messages.find(m => m.card && m.card.id === btn.dataset.cardId);
+          if (msg && msg.card) openConfirmModal(msg.card);
+        });
+      });
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function openConfirmModal(card) {
+      state.pendingBooking = card;
+      document.getElementById('modalDetails').innerHTML = `
+        <div class="flex justify-between"><span class="text-stone-500">Item</span><span class="font-bold text-emerald-950">${card.title}</span></div>
+        <div class="flex justify-between"><span class="text-stone-500">Category</span><span class="font-semibold">${card.category}</span></div>
+        <div class="flex justify-between"><span class="text-stone-500">Payment Method</span><span class="font-semibold">${state.defaultUpi} (Demo)</span></div>
+        <div class="flex justify-between border-t border-stone-200 pt-1.5 mt-1.5"><span class="font-bold">Total</span><span class="font-extrabold text-emerald-900">₹${card.amount}</span></div>
+      `;
+      document.getElementById('modalError').classList.add('hidden');
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      state.pendingBooking = null;
+      document.getElementById('confirmModal').classList.add('hidden');
+    }
+
+    function renderExplore() {
+      const el = document.getElementById('exploreCategories');
+      el.innerHTML = EXPLORE_ITEMS.map(item => `
+        <div class="bg-white border border-emerald-900/10 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-xs">
+          <div>
+            <h3 class="text-sm font-bold text-emerald-950">${item.title}</h3>
+            <p class="text-xs text-stone-500 mt-0.5">${item.desc}</p>
+          </div>
+          <button type="button" data-service-id="${item.id}" class="explore-try-btn px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-semibold shrink-0">
+            Try Demo
+          </button>
+        </div>
+      `).join('');
+      el.querySelectorAll('.explore-try-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const svc = SERVICES.find(s => s.id === btn.dataset.serviceId);
+          switchTab('chat');
+          if (svc) handleUserMessage(svc.prompt);
+        });
+      });
+    }
+
+    function renderActivity() {
+      const filtered = state.activityFilter === 'all'
+        ? state.activities
+        : state.activities.filter(a => a.status === state.activityFilter);
+
+      const listHtml = filtered.length ? filtered.map(a => `
+        <div class="bg-white border border-emerald-900/10 rounded-2xl p-3.5 flex items-center justify-between gap-2 shadow-xs">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${a.status === 'Confirmed' ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-600'}">${a.status}</span>
+              <span class="text-[11px] text-stone-400">${a.time}</span>
+            </div>
+            <h4 class="text-sm font-bold text-emerald-950 mt-1">${a.title}</h4>
+          </div>
+          <div class="text-right">
+            <div class="text-sm font-extrabold text-emerald-900">₹${a.amount}</div>
+            ${a.status === 'Confirmed' ? `<button type="button" data-cancel-id="${a.id}" class="cancel-activity-btn text-[11px] font-semibold text-red-600 hover:underline mt-0.5">Cancel</button>` : ''}
+          </div>
+        </div>
+      `).join('') : '<p class="text-xs text-stone-500 text-center py-8">No activity records in this view.</p>';
+
+      document.getElementById('activityList').innerHTML = listHtml;
+      document.getElementById('homeRecentList').innerHTML = state.activities.slice(0, 2).map(a => `
+        <div class="bg-white border border-emerald-900/10 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+          <div>
+            <p class="font-semibold text-emerald-950">${a.title}</p>
+            <p class="text-[11px] text-stone-500">${a.category} • ${a.status}</p>
+          </div>
+          <span class="font-bold text-emerald-900">₹${a.amount}</span>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.cancel-activity-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = state.activities.find(a => a.id === btn.dataset.cancelId);
+          if (item) {
+            item.status = 'Cancelled';
+            renderActivity();
+            showToast('Booking marked as cancelled.');
+          }
+        });
+      });
+    }
+
+    // Voice recognition helper
+    let recognition = null;
+    function startVoiceInput() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('Voice recognition is not supported in this browser.');
+        return;
+      }
+      try {
+        recognition = new SpeechRec();
+        recognition.lang = state.lang === 'ta' ? 'ta-IN' : 'en-IN';
+        document.getElementById('listeningBanner').classList.remove('hidden');
+        recognition.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          document.getElementById('listeningBanner').classList.add('hidden');
+          switchTab('chat');
+          handleUserMessage(transcript);
+        };
+        recognition.onerror = () => {
+          document.getElementById('listeningBanner').classList.add('hidden');
+          showToast('Could not capture voice. Try typing your request.');
+        };
+        recognition.start();
+      } catch (e) {
+        document.getElementById('listeningBanner').classList.add('hidden');
+      }
+    }
+
+    // Event bindings
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('langToggleBtn').addEventListener('click', () => {
+      state.lang = state.lang === 'en' ? 'ta' : 'en';
+      renderLocaleText();
+      renderShortcuts();
+      showToast(state.lang === 'ta' ? 'தமிழ் முதன்மை இயக்கப்பட்டது' : 'English + தமிழ் mode');
+    });
+
+    document.getElementById('voiceReplyToggleBtn').addEventListener('click', () => {
+      state.voiceReplies = !state.voiceReplies;
+      showToast(state.voiceReplies ? 'Spoken replies ON' : 'Spoken replies OFF');
+    });
+
+    document.getElementById('homeSendBtn').addEventListener('click', () => {
+      const inp = document.getElementById('homeQuickInput');
+      if (inp.value.trim()) {
+        const val = inp.value;
+        inp.value = '';
+        switchTab('chat');
+        handleUserMessage(val);
+      }
+    });
+
+    document.getElementById('homeQuickInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('homeSendBtn').click();
+    });
+
+    document.getElementById('homeVoiceBtn').addEventListener('click', () => {
+      switchTab('chat');
+      startVoiceInput();
+    });
+
+    document.getElementById('chatSendBtn').addEventListener('click', () => {
+      const inp = document.getElementById('chatInput');
+      if (inp.value.trim()) {
+        const val = inp.value;
+        inp.value = '';
+        handleUserMessage(val);
+      }
+    });
+
+    document.getElementById('chatInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('chatSendBtn').click();
+    });
+
+    document.getElementById('chatMicBtn').addEventListener('click', startVoiceInput);
+    document.getElementById('stopListeningBtn').addEventListener('click', () => {
+      if (recognition) recognition.stop();
+      document.getElementById('listeningBanner').classList.add('hidden');
+    });
+
+    document.getElementById('viewAllActivityBtn').addEventListener('click', () => switchTab('activity'));
+
+    document.querySelectorAll('.activity-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activityFilter = btn.dataset.filter;
+        document.querySelectorAll('.activity-filter-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('bg-emerald-800', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('bg-emerald-100', !active);
+          b.classList.toggle('text-emerald-900', !active);
+        });
+        renderActivity();
+      });
+    });
+
+    document.getElementById('saveProfileBtn').addEventListener('click', () => {
+      state.lang = document.getElementById('profileLangSelect').value;
+      state.defaultUpi = document.getElementById('profileUpiSelect').value;
+      state.address = document.getElementById('profileAddressInput').value.trim() || 'T. Nagar, Chennai';
+      try {
+        localStorage.setItem('rajini_ai_prefs', JSON.stringify({
+          lang: state.lang,
+          defaultUpi: state.defaultUpi,
+          address: state.address
+        }));
+      } catch (e) {}
+      renderLocaleText();
+      renderShortcuts();
+      showToast('Preferences saved.');
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeConfirmModal);
+    document.getElementById('modalCancelBtn').addEventListener('click', closeConfirmModal);
+    document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+      const pin = document.getElementById('modalPinInput').value.trim();
+      if (pin !== '1234') {
+        const err = document.getElementById('modalError');
+        err.textContent = 'Invalid demo PIN. Enter 1234 to confirm.';
+        err.classList.remove('hidden');
+        return;
+      }
+      if (state.pendingBooking) {
+        state.activities.unshift({
+          id: state.pendingBooking.id,
+          title: state.pendingBooking.title,
+          category: state.pendingBooking.category,
+          amount: state.pendingBooking.amount,
+          status: 'Confirmed',
+          time: 'Just now (Demo)'
+        });
+        state.messages.push({
+          id: 'c-' + Date.now(),
+          sender: 'ai',
+          text: `Confirmed (Demo): ${state.pendingBooking.title} for ₹${state.pendingBooking.amount} via ${state.defaultUpi}. View it anytime in Activity.`,
+          card: null
+        });
+        renderChat();
+        renderActivity();
+        speakText('Booking confirmed in demo mode.');
+        showToast('Confirmed (Demo)');
+      }
+      closeConfirmModal();
+    });
+
+    // Init
+    renderLocaleText();
+    renderShortcuts();
+    renderChat();
+    renderExplore();
+    renderActivity();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
