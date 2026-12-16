@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d20">
+  <meta name="description" content="Rajini AI — Everything Starts with Rajini. Your everyday AI companion.">
+  <title>Rajini AI — Everything Starts with Rajini</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="logo">✦</div><div><b>RAJINI AI</b><small>YOUR EVERYDAY AI</small></div></div>
+    <button class="new-chat" id="newChat">＋ <span data-en="New conversation" data-ta="புதிய உரையாடல்">New conversation</span></button>
+    <div class="nav-caption" data-en="YOUR SERVICES" data-ta="உங்கள் சேவைகள்">YOUR SERVICES</div>
+    <button class="nav active" data-view="assistant">✧ <span data-en="AI Assistant" data-ta="AI உதவியாளர்">AI Assistant</span></button>
+    <button class="nav" data-view="food">🍽 <span data-en="Food delivery" data-ta="உணவு டெலிவரி">Food delivery</span><small>DEMO</small></button>
+    <button class="nav" data-view="rides">🚕 <span data-en="Cabs & rides" data-ta="கேப் பயணம்">Cabs & rides</span><small>DEMO</small></button>
+    <button class="nav" data-view="movies">🎬 <span data-en="Movies" data-ta="திரைப்படங்கள்">Movies</span><small>DEMO</small></button>
+    <button class="nav" data-view="travel">✈ <span data-en="Travel tickets" data-ta="பயண டிக்கெட்டுகள்">Travel tickets</span><small>DEMO</small></button>
+    <button class="nav" data-view="shopping">🛍 <span data-en="Shopping" data-ta="ஷாப்பிங்">Shopping</span><small>DEMO</small></button>
+    <div class="side-bottom"><span class="green-dot"></span><span data-en="Interactive product preview" data-ta="செயல்படும் தயாரிப்பு முன்னோட்டம்">Interactive product preview</span><small>Rajini AI • Preview build</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="menu" id="menuBtn">☰ <b>RAJINI AI</b></button>
+      <div class="top-fill"></div><span class="mode"><i></i><span data-en="Preview mode" data-ta="முன்னோட்டம்">Preview mode</span></span>
+      <button class="lang" id="langBtn">தமிழ்</button><button class="profile" title="Preview profile">S</button>
+    </header>
+    <section class="page">
+      <div class="hero">
+        <div class="eyebrow">✦ YOUR LIFE, ONE ASSISTANT</div>
+        <h1><span data-en="Everything starts" data-ta="எல்லாமே தொடங்குவது">Everything starts</span><br><em data-en="with Rajini." data-ta="ரஜினியுடன்.">with Rajini.</em></h1>
+        <p data-en="Talk naturally. Plan your day. Explore everyday services — all in one place." data-ta="இயல்பாகப் பேசுங்கள். உங்கள் நாளைத் திட்டமிடுங்கள். அன்றாட சேவைகளை ஒரே இடத்தில் பயன்படுத்துங்கள்.">Talk naturally. Plan your day. Explore everyday services — all in one place.</p>
+        <div class="hero-tags"><span>தமிழ்</span><span>English</span><span>Tanglish-ready</span></div>
+      </div>
+
+      <div class="workspace" id="workspace">
+        <div class="welcome"><div class="spark">✦</div><div><b data-en="Vanakkam! I'm Rajini. What can I help you with?" data-ta="வணக்கம்! நான் ரஜினி. உங்களுக்கு என்ன உதவி வேண்டும்?">Vanakkam! I'm Rajini. What can I help you with?</b><p data-en="Choose a service or ask me anything." data-ta="ஒரு சேவையைத் தேர்ந்தெடுக்கவும் அல்லது எதையும் கேளுங்கள்.">Choose a service or ask me anything.</p></div></div>
+        <div class="quick-grid">
+          <button class="quick" data-prompt="Help me plan my day"><span>☀️</span><b data-en="Plan my day" data-ta="என் நாளைத் திட்டமிடு">Plan my day</b><small data-en="Organise tasks" data-ta="வேலைகளை ஒழுங்குபடுத்து">Organise tasks</small></button>
+          <button class="quick" data-prompt="I need a cab for my office commute"><span>🚕</span><b data-en="Book a ride" data-ta="பயணத்தைத் தேடு">Book a ride</b><small data-en="Commute preview" data-ta="அலுவலகப் பயணம்">Commute preview</small></button>
+          <button class="quick" data-prompt="Suggest something for dinner"><span>🍲</span><b data-en="Food ideas" data-ta="உணவு யோசனைகள்">Food ideas</b><small data-en="Explore meals" data-ta="உணவுகளைப் பாருங்கள்">Explore meals</small></button>
+          <button class="quick" data-prompt="Show me movie options"><span>🎬</span><b data-en="Find a movie" data-ta="திரைப்படம் தேடு">Find a movie</b><small data-en="Movie discovery" data-ta="திரைப்படத் தேர்வு">Movie discovery</small></button>
+        </div>
+        <div class="chat-head"><span data-en="YOUR CONVERSATION" data-ta="உங்கள் உரையாடல்">YOUR CONVERSATION</span><button id="clearChat" data-en="Clear" data-ta="அழி">Clear</button></div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <form class="composer" id="chatForm"><button class="tool" type="button" id="voiceBtn" title="Voice input">🎙</button><input id="message" placeholder="Message Rajini AI..." autocomplete="off" aria-label="Message Rajini AI"><button class="send" type="submit">➤</button></form>
+        <div class="hint" data-en="Preview responses only. No real bookings, orders or payments are made." data-ta="முன்னோட்ட பதில்கள் மட்டுமே. உண்மையான முன்பதிவு, ஆர்டர் அல்லது பணப்பரிவர்த்தனை நடைபெறாது.">Preview responses only. No real bookings, orders or payments are made.</div>
+      </div>
+      <div class="feature-strip">
+        <div><span>✧</span><b data-en="One AI hub" data-ta="ஒரே AI மையம்">One AI hub</b><small data-en="Everyday tasks in one place" data-ta="அன்றாட தேவைகள் ஒரே இடத்தில்">Everyday tasks in one place</small></div>
+        <div><span>🌐</span><b data-en="Tamil + English" data-ta="தமிழ் + ஆங்கிலம்">Tamil + English</b><small data-en="Designed for natural conversation" data-ta="இயல்பான உரையாடலுக்காக">Designed for natural conversation</small></div>
+        <div><span>🔒</span><b data-en="Safety-first payments" data-ta="பாதுகாப்பான பணப்பரிவர்த்தனை">Safety-first payments</b><small data-en="Payment integration planned" data-ta="பணம் செலுத்தும் இணைப்பு திட்டமிடப்பட்டுள்ளது">Payment integration planned</small></div>
+      </div>
+      <footer>RAJINI AI <span>•</span> EVERYTHING STARTS WITH RAJINI.. <span class="foot-note">Concept preview — not a live booking platform</span></footer>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
