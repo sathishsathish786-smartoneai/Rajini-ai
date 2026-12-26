@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d20">
+<meta name="description" content="Rajini AI – everyday assistant and service launcher for India.">
+<title>Rajini AI | Your everyday companion</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="config.js"></script>
+<script defer src="core.js"></script>
+<script defer src="app.js"></script>
+<script defer src="compare.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+ <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+  <a class="brand" href="#assistant" aria-label="Rajini AI home"><span class="brand-mark">✦</span><span><b>RAJINI AI</b><small data-i="tagline">Your everyday AI</small></span></a>
+  <button class="new-chat" id="newChat"><span>＋</span><span data-i="newChat">New conversation</span></button>
+  <nav>
+   <div class="nav-label" data-i="workspace">WORKSPACE</div>
+   <button class="nav active" data-view="assistant"><span class="nav-icon">✧</span><span data-i="assistant">Assistant</span></button>
+   <button class="nav" data-view="services"><span class="nav-icon">▦</span><span data-i="services">All services</span></button>
+   <button class="nav" data-view="planner"><span class="nav-icon">☑</span><span data-i="planner">My planner</span></button>
+   <div class="nav-label second" data-i="everyday">EVERYDAY SERVICES</div>
+   <button class="nav" data-view="services" data-category="food"><span class="nav-icon">🍴</span><span data-i="food">Food</span></button>
+   <button class="nav" data-view="services" data-category="rides"><span class="nav-icon">🚕</span><span data-i="rides">Rides</span></button>
+   <button class="nav" data-view="services" data-category="movies"><span class="nav-icon">🎬</span><span data-i="movies">Movies</span></button>
+   <button class="nav" data-view="services" data-category="travel"><span class="nav-icon">✈</span><span data-i="travel">Travel</span></button>
+   <button class="nav" data-view="services" data-category="shopping"><span class="nav-icon">🛍</span><span data-i="shopping">Shopping</span></button>
+   <div class="nav-label second" data-i="settings">SETTINGS</div>
+   <button class="nav" data-view="account"><span class="nav-icon">⚙</span><span data-i="account">Account & privacy</span></button>
+  </nav>
+  <div class="side-bottom"><span class="status-dot"></span><strong data-i="pilot">Preview / pilot build</strong><small>v4.0 · Rajini AI</small></div>
+ </aside>
+ <button id="scrim" class="scrim" aria-label="Close menu" hidden></button>
+ <main id="main" class="main">
+  <header class="topbar">
+   <button id="menuBtn" class="menu icon-btn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+   <div class="mobile-title">RAJINI AI</div>
+   <div class="breadcrumb" id="breadcrumb">Assistant</div>
+   <div class="spacer"></div>
+   <span class="sync-chip" id="syncStatus" role="status"><span class="status-dot"></span><span id="syncText">Starting…</span></span>
+   <button id="langBtn" class="outline" aria-label="Switch language">தமிழ்</button>
+   <button id="accountBtn" class="avatar" aria-label="Account and privacy">R</button>
+  </header>
+  <div class="page">
+   <section class="view" id="view-assistant">
+    <div class="hero">
+     <div class="hero-mark">✦</div>
+     <h1><span data-i="hero1">Everything starts</span><br><em data-i="hero2">with Rajini.</em></h1>
+     <p data-i="heroDesc">Your everyday assistant for planning, discovery and getting things done.</p>
+    </div>
+    <div class="workspace">
+     <div class="welcome"><div class="spark">✦</div><div><h2 data-i="welcome">Vanakkam! How can I help?</h2><p data-i="welcomeSub">Ask about services, plan your day, or add a task.</p></div><span class="mode-label" data-i="localAssistant">Local assistant</span></div>
+     <div class="quick-grid">
+      <button class="quick" data-quick="plan"><span>☀</span><strong data-i="planDay">Plan my day</strong><small data-i="planSub">Organize tasks</small></button>
+      <button class="quick" data-quick="rides"><span>🚕</span><strong data-i="findRide">Find a ride</strong><small data-i="browseProviders">Browse providers</small></button>
+      <button class="quick" data-quick="food"><span>🍲</span><strong data-i="foodIdeas">Food ideas</strong><small data-i="browseProviders">Browse providers</small></button>
+      <button class="quick" data-quick="movies"><span>🎬</span><strong data-i="findMovie">Find a movie</strong><small data-i="browseProviders">Browse providers</small></button>
+     </div>
+     <div class="chat-heading"><span data-i="conversation">CONVERSATION</span><button class="text-btn" id="clearChat" data-i="clear">Clear</button></div>
+     <div class="messages" id="messages" aria-live="polite" aria-label="Conversation"></div>
+     <form id="chatForm" class="composer">
+      <button type="button" id="voiceBtn" class="icon-btn" aria-label="Voice input" title="Voice input">🎙</button>
+      <label class="sr-only" for="message" data-i="messageLabel">Message Rajini</label><input id="message" maxlength="500" autocomplete="off" placeholder="Ask Rajini anything...">
+      <button type="button" id="readBtn" class="icon-btn" aria-label="Read latest reply" title="Read latest reply">🔊</button>
+      <button type="submit" class="send" aria-label="Send message">➤</button>
+     </form>
+     <p class="hint" data-i="chatHint">Local rule-based replies, not a generative AI model. Never enter passwords, OTPs or payment details here.</p>
+    </div>
+    <div class="section-head"><div><h2 data-i="quickAccess">Quick access</h2><p data-i="accessSub">Open the service you need; complete transactions with the provider.</p></div><button class="text-btn" data-go="services" data-i="viewAll">View all →</button></div>
+    <div id="homeServices" class="home-grid"></div>
+   </section>
+   <section class="view" id="view-services" hidden>
+    <div class="section-head page-head"><div><h1 data-i="services">All services</h1><p data-i="servicesSubtitle">Explore official websites and apps from one place.</p></div></div>
+    <div class="notice"><span>↗</span><p data-i="externalNotice">These are independent external services, not Rajini integrations. You leave Rajini AI to check live prices, availability and complete bookings. We do not send your personal data or collect payment details.</p></div>
+    <div class="tools-row"><label class="sr-only" for="serviceSearch" data-i="searchServices">Search services</label><input id="serviceSearch" type="search" placeholder="Search services..." maxlength="100"><div class="filters" id="filters" role="group" aria-label="Filter services"></div></div>
+    <div id="serviceList" class="service-grid"></div>
+    <div class="panel partner-panel"><h2 data-i="paymentsTitle">Payments & order tracking</h2><p data-i="paymentsCopy">Use each provider's official checkout. Unified payments, booking history, refunds and live tracking need authorized commercial integrations. Rajini does not collect UPI PINs or OTPs.</p></div>
+   </section>
+   <section class="view" id="view-planner" hidden>
+    <div class="section-head page-head"><div><h1 data-i="planner">My planner</h1><p data-i="plannerSubtitle">Organize daily tasks, shopping and a spending plan.</p></div></div>
+    <div class="planner-grid">
+     <article class="panel"><div class="panel-header"><div><h2 data-i="tasks">Today's tasks</h2><p id="taskProgress">0 of 0</p></div><span class="panel-icon">☑</span></div>
+      <div class="progress"><span id="taskBar"></span></div>
+      <form id="taskForm" class="add-form"><label class="sr-only" for="taskInput" data-i="addTask">Add a task</label><input id="taskInput" maxlength="160" placeholder="Add a task..." required><button class="primary" type="submit" data-i="add">Add</button></form><ul id="taskList" class="items"></ul>
+     </article>
+     <article class="panel"><div class="panel-header"><div><h2 data-i="shoppingList">Shopping list</h2><p id="listProgress">0 of 0</p></div><span class="panel-icon">🛍</span></div>
+      <form id="listForm" class="add-form"><label class="sr-only" for="listInput" data-i="addItem">Add an item</label><input id="listInput" maxlength="160" placeholder="Add an item..." required><button class="primary" type="submit" data-i="add">Add</button></form><ul id="shoppingList" class="items"></ul>
+      <button class="text-btn" data-go="shopping" data-i="shopOnline">Explore shopping websites →</button>
+     </article>
+     <article class="panel budget-panel"><div class="panel-header"><div><h2 data-i="budget">Budget calculator</h2><p data-i="budgetSub">A manual estimate only; no payment or bank access.</p></div><span class="panel-icon">₹</span></div>
+      <form id="budgetForm"><div class="budget-fields">
+       <label><span data-i="budgetLimit">Budget (₹)</span><input id="budgetLimit" type="number" min="0" max="10000000" step="0.01" required value="0"></label>
+       <label><span data-i="food">Food</span><input id="budgetFood" type="number" min="0" max="10000000" step="0.01" required value="0"></label>
+       <label><span data-i="travel">Travel</span><input id="budgetTravel" type="number" min="0" max="10000000" step="0.01" required value="0"></label>
+       <label><span data-i="other">Other</span><input id="budgetOther" type="number" min="0" max="10000000" step="0.01" required value="0"></label>
+      </div><button class="primary" type="submit" data-i="calculate">Calculate & save</button></form>
+      <div class="budget-total"><div><small data-i="estimated">Estimated spending</small><strong id="budgetTotal">₹0</strong></div><div><small data-i="remaining">Remaining budget</small><strong id="budgetRemaining">₹0</strong></div></div>
+     </article>
+    </div>
+   </section>
+   <section class="view" id="view-account" hidden>
+    <div class="section-head page-head"><div><h1 data-i="account">Account & privacy</h1><p data-i="accountSub">Manage your session and understand where your data lives.</p></div></div>
+    <div class="account-grid">
+     <article class="panel">
+      <h2 id="accountHeading">Account</h2><p id="accountDesc"></p>
+      <div id="guestControls" hidden><button class="outline" id="startGuest" data-i="startGuest">Continue on this device</button><button class="outline" id="leaveGuest" data-i="leaveGuest">End guest session</button></div>
+      <div id="authControls" hidden>
+       <form id="authForm" class="stack-form">
+        <label><span data-i="email">Email</span><input type="email" id="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>
+        <label id="passwordGroup"><span data-i="password">Password</span><input type="password" id="password" autocomplete="current-password" minlength="8" maxlength="128" required></label>
+        <button class="primary" type="submit" id="authSubmit">Sign in</button>
+       </form>
+       <div class="auth-actions"><button id="authMode" class="text-btn">Create account</button><button id="resetPassword" class="text-btn" data-i="resetPassword">Forgot password?</button></div>
+       <p class="hint" data-i="authHint">Use your own email; confirmation may be required. Passwords are handled by Supabase Auth, not by this app's local storage.</p>
+      </div>
+      <div id="signedControls" hidden><button class="outline" id="logout" data-i="logout">Sign out</button><button class="outline" id="retrySync" data-i="retrySync">Retry / reload cloud data</button></div>
+      <p id="authFeedback" class="feedback" role="status" aria-live="polite"></p>
+     </article>
+     <article class="panel">
+      <h2 data-i="dataControls">Your data</h2><p id="dataDesc"></p>
+      <div class="stack-form"><button class="outline" id="exportData" data-i="export">Export my workspace (JSON)</button><button class="danger" id="clearData" data-i="clearData">Clear my workspace</button></div>
+      <p class="hint" data-i="deleteNote">Clearing workspace data does not delete a registered account. Pilot administrators must process account deletion requests separately.</p>
+     </article>
+     <article class="panel privacy-panel"><h2 data-i="privacyTitle">Privacy & security in this pilot</h2><ul>
+      <li data-i="privacy1">Guest tasks, chat and budget stay in this browser. Anyone with access to this browser may see them.</li>
+      <li data-i="privacy2">Cloud mode stores account credentials with Supabase Auth and workspace records within a row owned by the account. Configure and verify database access rules before inviting users.</li>
+      <li data-i="privacy3">Session tokens are kept by the official Auth client. Clearing browser storage, revocation or session expiry can require you to sign in again.</li>
+      <li data-i="privacy4">Voice features use your browser's speech service, potentially sending audio to its provider. Use only with permission; do not share secrets or payment information.</li>
+      <li data-i="privacy5">External providers have separate privacy policies and checkout. Rajini does not transfer your workspace to them.</li>
+     </ul></article>
+    </div>
+   </section>
+   <footer><span>RAJINI AI</span><span data-i="footer">Everything Starts with Rajini..</span><span data-i="footerNote">Pilot · independent service links</span></footer>
+  </div>
+ </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
